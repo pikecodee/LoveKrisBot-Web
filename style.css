@@ -1,0 +1,48 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  min-height: 100vh; min-height: 100dvh; overflow: hidden;
+  background: radial-gradient(ellipse at center, #42102b 0%, #180817 55%, #08040c 100%);
+  color: #fff; font-family: Arial, sans-serif;
+}
+main {
+  min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; position: relative; z-index: 2; padding: 20px;
+}
+.subtitle {
+  font-size: 11px; letter-spacing: 5px; color: #ff9fca; margin-bottom: 25px;
+  opacity: 0; animation: appear 1s .5s forwards; text-align: center;
+}
+.heart-container { width: min(75vw, 320px); position: relative; animation: heartbeat 1.5s 3.5s infinite; }
+.heart { width: 100%; overflow: visible; filter: drop-shadow(0 0 20px #ff287b); }
+.heart-line {
+  fill: rgba(255, 25, 100, .12); stroke: #ff4d91; stroke-width: 4;
+  stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: drawHeart 3s ease forwards;
+}
+.heart-glow {
+  position: absolute; inset: 20%; background: #ff287b; filter: blur(80px);
+  opacity: 0; animation: glow 2s 2s forwards; z-index: -1;
+}
+.message { text-align: center; margin-top: 20px; opacity: 0; animation: appear 1.5s 3s forwards; }
+.message h1 { font-size: clamp(24px, 7vw, 36px); font-weight: 400; }
+.message h2 { color: #ff79ad; font-size: clamp(36px, 10vw, 52px); margin-top: 8px; text-shadow: 0 0 25px #ff287b; }
+.message p { color: #e6b6cd; margin-top: 20px; font-size: 13px; }
+.bottom { position: absolute; bottom: 30px; font-size: 10px; letter-spacing: 4px; color: #ad6689; text-align: center; }
+.stars {
+  position: fixed; inset: 0; pointer-events: none;
+  background-image: radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+    radial-gradient(2px 2px at 70% 20%, #ff8bbd, transparent),
+    radial-gradient(2px 2px at 40% 80%, #fff, transparent),
+    radial-gradient(2px 2px at 85% 70%, #ff8bbd, transparent);
+  background-size: 180px 180px; animation: stars 12s linear infinite;
+}
+@keyframes drawHeart { to { stroke-dashoffset: 0; } }
+@keyframes heartbeat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes glow { to { opacity: .35; } }
+@keyframes appear { to { opacity: 1; } }
+@keyframes stars { to { transform: translateY(-100px); } }
+@media (max-height: 650px) {
+  .subtitle { margin-bottom: 8px; }
+  .heart-container { width: min(55vw, 220px); }
+  .message { margin-top: 5px; }
+  .message p { margin-top: 10px; }
+}
