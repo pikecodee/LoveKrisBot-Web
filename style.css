@@ -369,3 +369,100 @@ body {
     font-size: 30px;
   }
 }
+
+/* ИНТЕРАКТИВНОЕ СЕРДЦЕ */
+
+#wordHeart {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.heart-svg {
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+  overflow: visible;
+}
+
+/* ВОДНЫЕ ВОЛНЫ */
+
+.water-ripple {
+  position: absolute;
+  z-index: 5;
+  width: 25px;
+  height: 25px;
+  border: 2px solid rgba(255, 170, 210, .9);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(.2);
+  animation: waterWave 1s ease-out forwards;
+  box-shadow:
+    0 0 12px rgba(255, 105, 170, .5),
+    inset 0 0 8px rgba(255, 180, 220, .3);
+}
+
+@keyframes waterWave {
+  0% {
+    opacity: .9;
+    transform: translate(-50%, -50%) scale(.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(9);
+  }
+}
+
+/* ЧАСТИЦЫ */
+
+.heart-particle {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  color: #ff8cbd;
+  text-shadow:
+    0 0 5px #ff4d9d,
+    0 0 12px #ff4d9d,
+    0 0 22px #ffb6d5;
+  animation: particleFly 900ms cubic-bezier(.15, .65, .3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes particleFly {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(.4) rotate(0deg);
+  }
+
+  35% {
+    opacity: 1;
+    transform:
+      translate(
+        calc(-50% + var(--dx) * .55),
+        calc(-50% + var(--dy) * .55)
+      )
+      scale(1.2) rotate(100deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate(
+        calc(-50% + var(--dx)),
+        calc(-50% + var(--dy))
+      )
+      scale(.1) rotate(240deg);
+  }
+}
+
+/* ЛЁГКОЕ СИЯНИЕ ПРИ НАЖАТИИ */
+
+#wordHeart:active .heart-outline {
+  filter:
+    drop-shadow(0 0 12px #ff4d9d)
+    drop-shadow(0 0 22px #ff8cbd);
+}
