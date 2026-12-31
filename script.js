@@ -1,4 +1,3 @@
-
 const tg = window.Telegram?.WebApp;
 
 if (tg) {
@@ -14,13 +13,11 @@ function createSparkle() {
   const item = document.createElement("span");
   item.className = "sparkle";
   item.textContent = Math.random() > 0.5 ? "♥" : "✦";
-
   item.style.left = Math.random() * 100 + "vw";
   item.style.top = Math.random() * 100 + "vh";
   item.style.fontSize = (8 + Math.random() * 13) + "px";
 
   sparkleContainer.appendChild(item);
-
   setTimeout(() => item.remove(), 7000);
 }
 
@@ -35,28 +32,69 @@ const wordHeart = document.getElementById("wordHeart");
 const finalMessage = document.getElementById("finalMessage");
 
 function buildHeart() {
-  const rows = [2, 4, 6, 8, 10, 10, 9, 8, 6, 4, 2];
-  const words = ["Малыш,", "я", "люблю", "тебя"];
-
   wordHeart.innerHTML = "";
 
-  rows.forEach((count, index) => {
-    const row = document.createElement("div");
-    row.className = "heart-row";
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
 
-    for (let i = 0; i < count; i++) {
-      const word = document.createElement("span");
-      word.textContent = words[i % words.length];
-      row.appendChild(word);
-    }
+  svg.setAttribute("viewBox", "0 0 500 440");
+  svg.setAttribute("class", "heart-svg");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Сердце из слов Малыш, я люблю тебя");
 
-    row.style.animationDelay = (index * 0.22) + "s";
-    wordHeart.appendChild(row);
-  });
+  const heartPath = [
+    "M250 410",
+    "C210 375 55 265 55 150",
+    "C55 75 110 35 175 45",
+    "C215 50 240 80 250 110",
+    "C260 80 285 50 325 45",
+    "C390 35 445 75 445 150",
+    "C445 265 290 375 250 410 Z"
+  ].join(" ");
+
+  const defs = document.createElementNS(ns, "defs");
+  const clip = document.createElementNS(ns, "clipPath");
+  clip.setAttribute("id", "heartClip");
+
+  const clipPath = document.createElementNS(ns, "path");
+  clipPath.setAttribute("d", heartPath);
+
+  clip.appendChild(clipPath);
+  defs.appendChild(clip);
+  svg.appendChild(defs);
+
+  const textGroup = document.createElementNS(ns, "g");
+  textGroup.setAttribute("clip-path", "url(#heartClip)");
+
+  const phrase = "Малыш, я люблю тебя ♥";
+  const totalRows = 24;
+
+  for (let i = 0; i < totalRows; i++) {
+    const text = document.createElementNS(ns, "text");
+
+    text.setAttribute("x", "250");
+    text.setAttribute("y", String(72 + i * 14));
+    text.setAttribute("text-anchor", "middle");
+    text.setAttribute("class", "heart-word-row");
+    text.style.animationDelay = (i * 0.12) + "s";
+
+    text.textContent = (phrase + " ").repeat(5);
+
+    textGroup.appendChild(text);
+  }
+
+  svg.appendChild(textGroup);
+
+  const outline = document.createElementNS(ns, "path");
+  outline.setAttribute("d", heartPath);
+  outline.setAttribute("class", "heart-outline");
+
+  svg.appendChild(outline);
+  wordHeart.appendChild(svg);
 
   setTimeout(() => {
     finalMessage.classList.add("show");
-  }, rows.length * 220 + 800);
+  }, totalRows * 120 + 1200);
 }
 
 openButton.addEventListener("click", () => {
