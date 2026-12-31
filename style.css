@@ -266,21 +266,30 @@ body {
   font-size: 14px;
 }
 
-/* СЕРДЦЕ ИЗ СЛОВ */
+/* СЕРДЦЕ */
 
-.word-heart {
+#wordHeart {
+  position: relative;
   display: block;
   width: 100%;
   max-width: 500px;
   margin: 15px auto 0;
   overflow: visible;
+  isolation: isolate;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .heart-svg {
   display: block;
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: auto;
   overflow: visible;
+  pointer-events: auto;
 }
 
 .heart-word-row {
@@ -319,73 +328,6 @@ body {
   to {
     stroke-dashoffset: 0;
   }
-}
-
-/* ФИНАЛЬНАЯ НАДПИСЬ */
-
-.final-message {
-  opacity: 0;
-  margin-top: 25px;
-  color: #fff0f6;
-  font-size: clamp(19px, 4vw, 26px);
-  text-shadow: 0 0 18px #ff4d9d;
-  transition: opacity 1.5s ease;
-}
-
-.final-message.show {
-  opacity: 1;
-}
-
-.final-message span {
-  color: #ff65a5;
-}
-
-/* ТЕЛЕФОНЫ */
-
-@media (max-width: 480px) {
-  .page {
-    padding: 25px 12px;
-  }
-
-  .eyebrow {
-    font-size: 10px;
-    letter-spacing: 2px;
-  }
-
-  .envelope-wrap {
-    transform: scale(.9);
-    margin: 15px auto 20px;
-  }
-
-  .word-heart {
-    max-width: 100%;
-  }
-
-  .heart-word-row {
-    font-size: 11px;
-  }
-
-  .reveal h1 {
-    font-size: 30px;
-  }
-}
-
-/* ИНТЕРАКТИВНОЕ СЕРДЦЕ */
-
-#wordHeart {
-  position: relative;
-  isolation: isolate;
-  overflow: visible;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.heart-svg {
-  position: relative;
-  z-index: 1;
-  cursor: pointer;
-  overflow: visible;
 }
 
 /* ВОДНЫЕ ВОЛНЫ */
@@ -459,10 +401,57 @@ body {
   }
 }
 
-/* ЛЁГКОЕ СИЯНИЕ ПРИ НАЖАТИИ */
-
 #wordHeart:active .heart-outline {
   filter:
     drop-shadow(0 0 12px #ff4d9d)
     drop-shadow(0 0 22px #ff8cbd);
+}
+
+/* ФИНАЛЬНАЯ НАДПИСЬ */
+
+.final-message {
+  opacity: 0;
+  margin-top: 25px;
+  color: #fff0f6;
+  font-size: clamp(19px, 4vw, 26px);
+  text-shadow: 0 0 18px #ff4d9d;
+  transition: opacity 1.5s ease;
+}
+
+.final-message.show {
+  opacity: 1;
+}
+
+.final-message span {
+  color: #ff65a5;
+}
+
+/* ТЕЛЕФОНЫ */
+
+@media (max-width: 480px) {
+  .page {
+    padding: 25px 12px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .envelope-wrap {
+    transform: scale(.9);
+    margin: 15px auto 20px;
+  }
+
+  #wordHeart {
+    max-width: 100%;
+  }
+
+  .heart-word-row {
+    font-size: 11px;
+  }
+
+  .reveal h1 {
+    font-size: 30px;
+  }
 }
