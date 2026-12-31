@@ -11,6 +11,8 @@ if (tg) {
 const sparkleContainer = document.getElementById("sparkles");
 
 function createSparkle() {
+  if (!sparkleContainer) return;
+
   const item = document.createElement("span");
   item.className = "sparkle";
   item.textContent = Math.random() > 0.5 ? "♥" : "✦";
@@ -32,9 +34,14 @@ const reveal = document.getElementById("reveal");
 const wordHeart = document.getElementById("wordHeart");
 const finalMessage = document.getElementById("finalMessage");
 
+let heartReady = false;
+
+// СОЗДАНИЕ СЕРДЦА
+
 function buildHeart() {
   wordHeart.innerHTML = "";
   finalMessage.classList.remove("show");
+  heartReady = false;
 
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
@@ -78,6 +85,7 @@ function buildHeart() {
     text.setAttribute("y", String(72 + i * 14));
     text.setAttribute("text-anchor", "middle");
     text.setAttribute("class", "heart-word-row");
+
     text.style.animationDelay = (i * 0.12) + "s";
     text.textContent = (phrase + " ").repeat(5);
 
@@ -94,29 +102,33 @@ function buildHeart() {
   wordHeart.appendChild(svg);
 
   setTimeout(() => {
+    heartReady = true;
+  }, totalRows * 120 + 500);
+
+  setTimeout(() => {
     finalMessage.classList.add("show");
   }, totalRows * 120 + 1200);
 }
 
-// ВОДНАЯ РЯБЬ
+// ВОДНЫЙ ЭФФЕКТ
 
 function createRipple(x, y) {
   const ripple = document.createElement("span");
-  ripple.className = "water-ripple";
 
+  ripple.className = "water-ripple";
   ripple.style.left = x + "px";
   ripple.style.top = y + "px";
 
   wordHeart.appendChild(ripple);
 
-  setTimeout(() => ripple.remove(), 1100);
+  setTimeout(() => ripple.remove(), 1200);
 }
 
-// РАЗЛЁТ ЧАСТИЦ
+// ЧАСТИЦЫ
 
 function createParticles(x, y) {
   const symbols = ["♥", "✦", "✧", "•", "♡"];
-  const amount = 20;
+  const amount = 24;
 
   for (let i = 0; i < amount; i++) {
     const particle = document.createElement("span");
@@ -129,7 +141,7 @@ function createParticles(x, y) {
     particle.style.top = y + "px";
 
     const angle = Math.random() * Math.PI * 2;
-    const distance = 45 + Math.random() * 125;
+    const distance = 55 + Math.random() * 130;
 
     const dx = Math.cos(angle) * distance;
     const dy = Math.sin(angle) * distance;
@@ -137,26 +149,33 @@ function createParticles(x, y) {
     particle.style.setProperty("--dx", dx + "px");
     particle.style.setProperty("--dy", dy + "px");
 
-    particle.style.fontSize = (9 + Math.random() * 15) + "px";
-    particle.style.animationDuration = (650 + Math.random() * 500) + "ms";
+    particle.style.fontSize = (10 + Math.random() * 14) + "px";
+    particle.style.animationDuration =
+      (700 + Math.random() * 500) + "ms";
 
     document.body.appendChild(particle);
 
-    setTimeout(() => particle.remove(), 1300);
+    setTimeout(() => particle.remove(), 1400);
   }
 }
 
-// ОБРАБОТКА НАЖАТИЙ ПО СЕРДЦУ
+// НАЖАТИЕ НА СЕРДЦЕ
 
 wordHeart.addEventListener("pointerdown", (event) => {
-  if (!wordHeart.querySelector("svg")) return;
+  if (!heartReady) return;
 
-  const rect = wordHeart.getBoundingClientRect();
+  const svg = wordHeart.querySelector("svg");
+  if (!svg) return;
 
+  const rect = svg.getBoundingClientRect();
+
+  // Координаты внутри SVG
   const x = event.clientX - rect.left;
   const y = event.clientY - rect.top;
 
   createRipple(x, y);
+
+  // Частицы разлетаются от места касания
   createParticles(event.clientX, event.clientY);
 });
 
@@ -165,12 +184,14 @@ wordHeart.addEventListener("pointerdown", (event) => {
 openButton.addEventListener("click", () => {
   openButton.disabled = true;
   envelope.classList.add("open");
+
   openButton.style.opacity = "0";
   hint.style.opacity = "0";
 
   setTimeout(() => {
     intro.style.display = "none";
     reveal.classList.add("show");
+
     buildHeart();
   }, 1900);
 });
