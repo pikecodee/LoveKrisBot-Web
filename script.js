@@ -2,105 +2,72 @@
 const tg = window.Telegram?.WebApp;
 
 if (tg) {
-    tg.ready();
-    tg.expand();
-    tg.setHeaderColor("#24101f");
-    tg.setBackgroundColor("#0c080e");
+  tg.ready();
+  tg.expand();
+  tg.setHeaderColor("#170713");
+  tg.setBackgroundColor("#170713");
 }
+
+const sparkleContainer = document.getElementById("sparkles");
+
+function createSparkle() {
+  const item = document.createElement("span");
+  item.className = "sparkle";
+  item.textContent = Math.random() > 0.5 ? "♥" : "✦";
+
+  item.style.left = Math.random() * 100 + "vw";
+  item.style.top = Math.random() * 100 + "vh";
+  item.style.fontSize = (8 + Math.random() * 13) + "px";
+
+  sparkleContainer.appendChild(item);
+
+  setTimeout(() => item.remove(), 7000);
+}
+
+setInterval(createSparkle, 450);
 
 const intro = document.getElementById("intro");
-const reveal = document.getElementById("reveal");
-
-const envelopeWrap = document.getElementById("envelopeWrap");
+const envelope = document.getElementById("envelope");
 const openButton = document.getElementById("openButton");
-
+const hint = document.getElementById("hint");
+const reveal = document.getElementById("reveal");
 const wordHeart = document.getElementById("wordHeart");
-const sparkles = document.getElementById("sparkles");
+const finalMessage = document.getElementById("finalMessage");
 
-// Летающие сердечки
-function makeSparkle() {
-    const item = document.createElement("span");
+function buildHeart() {
+  const rows = [2, 4, 6, 8, 10, 10, 9, 8, 6, 4, 2];
+  const words = ["Малыш,", "я", "люблю", "тебя"];
 
-    item.className = "sparkle";
-    item.textContent = Math.random() > 0.5 ? "✦" : "♥";
+  wordHeart.innerHTML = "";
 
-    item.style.left = Math.random() * 100 + "vw";
-    item.style.bottom = "-24px";
-    item.style.fontSize = (9 + Math.random() * 13) + "px";
-    item.style.animationDuration = (6 + Math.random() * 6) + "s";
+  rows.forEach((count, index) => {
+    const row = document.createElement("div");
+    row.className = "heart-row";
 
-    sparkles.appendChild(item);
+    for (let i = 0; i < count; i++) {
+      const word = document.createElement("span");
+      word.textContent = words[i % words.length];
+      row.appendChild(word);
+    }
 
-    item.addEventListener("animationend", () => item.remove());
+    row.style.animationDelay = (index * 0.22) + "s";
+    wordHeart.appendChild(row);
+  });
+
+  setTimeout(() => {
+    finalMessage.classList.add("show");
+  }, rows.length * 220 + 800);
 }
-
-setInterval(makeSparkle, 420);
-
-// Форма сердца
-const phrase = "Малыш, я люблю тебя";
-
-const widths = [
-    4, 8, 12, 16,
-    18, 20, 20, 18,
-    16, 14, 12, 10,
-    8, 6, 4, 2
-];
-
-function buildWordHeart() {
-
-    widths.forEach((count, index) => {
-
-        const row = document.createElement("div");
-
-        row.className = "heart-row";
-
-        row.textContent = Array.from(
-            { length: count },
-            () => phrase
-        ).join("  ");
-
-        row.style.animationDelay = (index * 0.19) + "s";
-
-        wordHeart.appendChild(row);
-    });
-}
-
-// Открытие письма
-let opened = false;
 
 openButton.addEventListener("click", () => {
+  openButton.disabled = true;
+  envelope.classList.add("open");
+  openButton.style.opacity = "0";
+  hint.style.opacity = "0";
 
-    if (opened) return;
-
-    opened = true;
-
-    openButton.disabled = true;
-
-    envelopeWrap.classList.add("open");
-
-    openButton.style.opacity = "0";
-    openButton.style.pointerEvents = "none";
-
-    document.querySelector(".hint").style.opacity = "0";
-
-    // Ждём раскрытия конверта
-    setTimeout(() => {
-
-        intro.style.display = "none";
-
-        reveal.classList.add("show");
-        reveal.setAttribute("aria-hidden", "false");
-
-        // Рисуем сердце
-        buildWordHeart();
-
-        // Показываем финальную надпись
-        const total = widths.length * 190 + 900;
-
-        setTimeout(() => {
-            reveal.classList.add("finished");
-        }, total);
-
-    }, 1900);
-
+  setTimeout(() => {
+    intro.style.display = "none";
+    reveal.classList.add("show");
+    buildHeart();
+  }, 1900);
 });
