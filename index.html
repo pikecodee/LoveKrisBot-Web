@@ -2,70 +2,55 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#160914">
-
-    <title>Для тебя ❤️</title>
-
-    <link rel="stylesheet" href="style.css">
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#170713">
+  <title>Тебе письмо ♥</title>
+  <link rel="stylesheet" href="./style.css?v=3">
 </head>
 <body>
+  <div class="ambient"></div>
+  <div id="sparkles"></div>
 
-    <div class="ambient ambient-one"></div>
-    <div class="ambient ambient-two"></div>
-    <div class="sparkles" id="sparkles"></div>
+  <main class="page">
+    <section class="intro" id="intro">
+      <div class="eyebrow">✦ У ТЕБЯ ЕСТЬ ПИСЬМО ✦</div>
+      <p class="subtitle">Для тебя ♥</p>
 
-    <main>
+      <div class="envelope-wrap" id="envelope">
+        <div class="letter">
+          <span>♥</span>
+          <p>Особенное письмо</p>
+        </div>
 
-        <!-- ПИСЬМО -->
-        <section class="intro" id="intro">
+        <div class="envelope">
+          <div class="envelope-back"></div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="seal">♥</div>
+        </div>
+      </div>
 
-            <div class="eyebrow">У ТЕБЯ ЕСТЬ ПИСЬМО</div>
+      <button id="openButton" class="open-button">
+        Открой <span>♥</span>
+      </button>
 
-            <div class="envelope-wrap" id="envelopeWrap">
+      <p class="hint" id="hint">У меня кое-что особенное для тебя...</p>
+    </section>
 
-                <div class="letter">
-                    <span>Для тебя</span>
-                    <b>♥</b>
-                </div>
+    <section class="reveal" id="reveal">
+      <div class="eyebrow">✦ ЭТО ВСЁ ДЛЯ ТЕБЯ ✦</div>
+      <h1>От всего сердца...</h1>
+      <p class="heart-caption">Каждое слово — от души</p>
 
-                <div class="envelope">
-                    <div class="envelope-back"></div>
-                    <div class="envelope-front"></div>
-                    <div class="envelope-flap"></div>
-                    <div class="envelope-seal">♥</div>
-                </div>
+      <div id="wordHeart" class="word-heart"></div>
 
-            </div>
+      <div class="final-message" id="finalMessage">
+        Малыш, я люблю тебя <span>♥</span>
+      </div>
+    </section>
+  </main>
 
-            <button class="open-button" id="openButton">
-                Открой <span>♥</span>
-            </button>
-
-            <p class="hint">Внутри кое-что особенное</p>
-
-        </section>
-
-        <!-- СЕРДЦЕ -->
-        <section class="reveal" id="reveal" aria-hidden="true">
-
-            <div class="eyebrow">ЭТО ВСЁ ДЛЯ ТЕБЯ</div>
-
-            <h1>От всего сердца...</h1>
-
-            <div class="word-heart" id="wordHeart"></div>
-
-            <p class="final-message">
-                Малыш, я люблю тебя <span>♥</span>
-            </p>
-
-        </section>
-
-    </main>
-
-    <script src="script.js"></script>
-
+  <script src="./script.js?v=3"></script>
 </body>
 </html>
