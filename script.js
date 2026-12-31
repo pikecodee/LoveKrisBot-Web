@@ -1,3 +1,4 @@
+
 const tg = window.Telegram?.WebApp;
 
 if (tg) {
@@ -33,6 +34,7 @@ const finalMessage = document.getElementById("finalMessage");
 
 function buildHeart() {
   wordHeart.innerHTML = "";
+  finalMessage.classList.remove("show");
 
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
@@ -77,7 +79,6 @@ function buildHeart() {
     text.setAttribute("text-anchor", "middle");
     text.setAttribute("class", "heart-word-row");
     text.style.animationDelay = (i * 0.12) + "s";
-
     text.textContent = (phrase + " ").repeat(5);
 
     textGroup.appendChild(text);
@@ -96,6 +97,70 @@ function buildHeart() {
     finalMessage.classList.add("show");
   }, totalRows * 120 + 1200);
 }
+
+// ВОДНАЯ РЯБЬ
+
+function createRipple(x, y) {
+  const ripple = document.createElement("span");
+  ripple.className = "water-ripple";
+
+  ripple.style.left = x + "px";
+  ripple.style.top = y + "px";
+
+  wordHeart.appendChild(ripple);
+
+  setTimeout(() => ripple.remove(), 1100);
+}
+
+// РАЗЛЁТ ЧАСТИЦ
+
+function createParticles(x, y) {
+  const symbols = ["♥", "✦", "✧", "•", "♡"];
+  const amount = 20;
+
+  for (let i = 0; i < amount; i++) {
+    const particle = document.createElement("span");
+
+    particle.className = "heart-particle";
+    particle.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    particle.style.left = x + "px";
+    particle.style.top = y + "px";
+
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 45 + Math.random() * 125;
+
+    const dx = Math.cos(angle) * distance;
+    const dy = Math.sin(angle) * distance;
+
+    particle.style.setProperty("--dx", dx + "px");
+    particle.style.setProperty("--dy", dy + "px");
+
+    particle.style.fontSize = (9 + Math.random() * 15) + "px";
+    particle.style.animationDuration = (650 + Math.random() * 500) + "ms";
+
+    document.body.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 1300);
+  }
+}
+
+// ОБРАБОТКА НАЖАТИЙ ПО СЕРДЦУ
+
+wordHeart.addEventListener("pointerdown", (event) => {
+  if (!wordHeart.querySelector("svg")) return;
+
+  const rect = wordHeart.getBoundingClientRect();
+
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  createRipple(x, y);
+  createParticles(event.clientX, event.clientY);
+});
+
+// ОТКРЫТИЕ ПИСЬМА
 
 openButton.addEventListener("click", () => {
   openButton.disabled = true;
