@@ -1,30 +1,71 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#180817">
-  <title>Для Криса ❤️</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#160914">
+
+    <title>Для тебя ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
-  <div class="stars" aria-hidden="true"></div>
-  <main>
-    <div class="subtitle">SPECIAL MESSAGE FOR YOU</div>
-    <div class="heart-container">
-      <svg class="heart" viewBox="0 0 300 280" aria-label="Розовое сердце">
-        <path d="M150 255 C130 235 20 155 20 85 C20 15 110 0 150 70 C190 0 280 15 280 85 C280 155 170 235 150 255 Z" class="heart-line"/>
-      </svg>
-      <div class="heart-glow"></div>
-    </div>
-    <section class="message">
-      <h1>Я тебя люблю,</h1>
-      <h2>Крис ❤️</h2>
-      <p>Ты — особенный человек в моей жизни</p>
-    </section>
-    <div class="bottom">MADE WITH LOVE ❤️</div>
-  </main>
-  <script src="script.js"></script>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="sparkles" id="sparkles"></div>
+
+    <main>
+
+        <!-- ПИСЬМО -->
+        <section class="intro" id="intro">
+
+            <div class="eyebrow">У ТЕБЯ ЕСТЬ ПИСЬМО</div>
+
+            <div class="envelope-wrap" id="envelopeWrap">
+
+                <div class="letter">
+                    <span>Для тебя</span>
+                    <b>♥</b>
+                </div>
+
+                <div class="envelope">
+                    <div class="envelope-back"></div>
+                    <div class="envelope-front"></div>
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-seal">♥</div>
+                </div>
+
+            </div>
+
+            <button class="open-button" id="openButton">
+                Открой <span>♥</span>
+            </button>
+
+            <p class="hint">Внутри кое-что особенное</p>
+
+        </section>
+
+        <!-- СЕРДЦЕ -->
+        <section class="reveal" id="reveal" aria-hidden="true">
+
+            <div class="eyebrow">ЭТО ВСЁ ДЛЯ ТЕБЯ</div>
+
+            <h1>От всего сердца...</h1>
+
+            <div class="word-heart" id="wordHeart"></div>
+
+            <p class="final-message">
+                Малыш, я люблю тебя <span>♥</span>
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
 </body>
 </html>
